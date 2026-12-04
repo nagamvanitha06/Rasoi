@@ -1,0 +1,6 @@
+{
+  "name": "Rasoi",
+  "description": "Traditional Indian recipe app in English, Hindi, and Telugu with voice commands, AI ingredient substitution, meal planner, and shopping list generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
