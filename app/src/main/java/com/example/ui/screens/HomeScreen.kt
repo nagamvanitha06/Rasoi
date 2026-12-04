@@ -25,7 +25,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.Favorite
@@ -66,7 +65,6 @@ import com.example.ui.components.RecipeCoverImage
 
 @Composable
 fun HomeScreen(
-    chefName: String,
     language: AppLanguage,
     strings: RasoiStrings,
     recipes: List<RecipeEntity>,
@@ -80,7 +78,6 @@ fun HomeScreen(
     onOpenSubstitution: () -> Unit,
     onRecipeClick: (Long) -> Unit,
     onToggleFavorite: (RecipeEntity) -> Unit,
-    onSignOut: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val displayedRecipes = if (favoritesOnly) recipes.filter { it.isFavorite } else recipes
@@ -118,32 +115,17 @@ fun HomeScreen(
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                text = if (chefName.isNotBlank()) "$chefName • ${strings.tagline}" else strings.tagline,
+                                text = strings.tagline,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            LanguagePillBar(
-                                selected = language,
-                                onSelect = onLanguageSelected
-                            )
-                            IconButton(
-                                onClick = onSignOut,
-                                modifier = Modifier.testTag("sign_out_button")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.Logout,
-                                    contentDescription = strings.signOutLabel,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
+                        LanguagePillBar(
+                            selected = language,
+                            onSelect = onLanguageSelected
+                        )
                     }
 
                     // Search Bar with Voice Command Button

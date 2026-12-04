@@ -60,7 +60,6 @@ import com.example.data.prefs.SessionPreferences
 import com.example.ui.MainTab
 import com.example.ui.RasoiViewModel
 import com.example.ui.screens.AddRecipeScreen
-import com.example.ui.screens.AuthPortalScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.MealPlannerScreen
 import com.example.ui.screens.RecipeDetailScreen
@@ -121,27 +120,16 @@ fun RasoiRoot() {
     val session by viewModel.sessionState.collectAsStateWithLifecycle()
     val strings = remember(session.language) { stringsFor(session.language) }
 
-    if (!session.isLoggedIn) {
-        AuthPortalScreen(
-            language = session.language,
-            strings = strings,
-            onLanguageSelected = viewModel::setLanguage,
-            onSignIn = viewModel::signIn
-        )
-    } else {
-        RasoiMainShell(
-            viewModel = viewModel,
-            chefName = session.chefName,
-            language = session.language,
-            strings = strings
-        )
-    }
+    RasoiMainShell(
+        viewModel = viewModel,
+        language = session.language,
+        strings = strings
+    )
 }
 
 @Composable
 private fun RasoiMainShell(
     viewModel: RasoiViewModel,
-    chefName: String,
     language: com.example.model.AppLanguage,
     strings: com.example.ui.RasoiStrings
 ) {
@@ -259,7 +247,6 @@ private fun RasoiMainShell(
                 ) {
                     composable(ROUTE_HOME) {
                         HomeScreen(
-                            chefName = chefName,
                             language = language,
                             strings = strings,
                             recipes = filteredRecipes,
@@ -275,14 +262,12 @@ private fun RasoiMainShell(
                                 substitutionSeedIngredient = "Ghee"
                             },
                             onRecipeClick = { id -> navController.navigate("$ROUTE_DETAIL/$id") },
-                            onToggleFavorite = viewModel::toggleFavorite,
-                            onSignOut = viewModel::signOut
+                            onToggleFavorite = viewModel::toggleFavorite
                         )
                     }
 
                     composable(ROUTE_FAVORITES) {
                         HomeScreen(
-                            chefName = chefName,
                             language = language,
                             strings = strings,
                             recipes = filteredRecipes,
@@ -298,8 +283,7 @@ private fun RasoiMainShell(
                                 substitutionSeedIngredient = "Ghee"
                             },
                             onRecipeClick = { id -> navController.navigate("$ROUTE_DETAIL/$id") },
-                            onToggleFavorite = viewModel::toggleFavorite,
-                            onSignOut = viewModel::signOut
+                            onToggleFavorite = viewModel::toggleFavorite
                         )
                     }
 
